@@ -138,6 +138,20 @@ class TestOnboarding(unittest.TestCase):
         self.assertEqual(try_to_select_default_model(), "vertex_ai/gemini-2.5-pro-exp-03-25")
         mock_check_tier.assert_not_called()
 
+    @patch("aider.onboarding.check_openrouter_tier")
+    @patch.dict(os.environ, {"AIML_API_KEY": "aiml_key"}, clear=True)
+    def test_try_select_default_model_aiml(self, mock_check_tier):
+        """Test AI/ML API model selection."""
+        self.assertEqual(try_to_select_default_model(), "aiml/anthropic/claude-sonnet-4.6")
+        mock_check_tier.assert_not_called()
+
+    @patch("aider.onboarding.check_openrouter_tier")
+    @patch.dict(os.environ, {"AIML_API_KEY": "aiml_key", "OPENAI_API_KEY": "oa_key"}, clear=True)
+    def test_try_select_default_model_priority_openai_over_aiml(self, mock_check_tier):
+        """Test an existing provider key still wins over AIML_API_KEY."""
+        self.assertEqual(try_to_select_default_model(), "gpt-4o")
+        mock_check_tier.assert_not_called()
+
     @patch("aider.onboarding.check_openrouter_tier", return_value=False)  # Paid
     @patch.dict(
         os.environ, {"OPENROUTER_API_KEY": "or_key", "OPENAI_API_KEY": "oa_key"}, clear=True

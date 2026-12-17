@@ -66,6 +66,7 @@ def try_to_select_default_model():
         ("OPENAI_API_KEY", "gpt-4o"),
         ("GEMINI_API_KEY", "gemini/gemini-2.5-pro-exp-03-25"),
         ("VERTEXAI_PROJECT", "vertex_ai/gemini-2.5-pro-exp-03-25"),
+        ("AIML_API_KEY", "aiml/anthropic/claude-sonnet-4.6"),
     ]
 
     for env_key, model_name in model_key_pairs:
