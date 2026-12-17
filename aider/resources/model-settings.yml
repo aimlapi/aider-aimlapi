@@ -3126,3 +3126,21 @@
   use_repo_map: true
   use_temperature: false
   accepts_settings: ["reasoning_effort"]
+
+- name: aiml/anthropic/claude-sonnet-4.6
+  edit_format: diff
+  weak_model_name: aiml/anthropic/claude-haiku-4.5
+  use_repo_map: true
+  examples_as_sys_msg: false
+  extra_params:
+    max_tokens: 64000
+  editor_model_name: aiml/anthropic/claude-sonnet-4.6
+  editor_edit_format: editor-diff
+
+- name: aiml/anthropic/claude-haiku-4.5
+  edit_format: diff
+  weak_model_name: aiml/anthropic/claude-haiku-4.5
+  use_repo_map: true
+  examples_as_sys_msg: false
+  extra_params:
+    max_tokens: 64000
